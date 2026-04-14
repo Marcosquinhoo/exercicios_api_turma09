@@ -37,4 +37,22 @@ public class TestePrimeiraApi {
 
 
     }
+    @Test
+    public void exercicio03_TestePathParamPrimeiraApi() {
+
+        String textoQuereyParam = "QA Academy";
+        String url = "http://localhost:8080/api/primeiraApiV2/"+textoQuereyParam;
+
+        RestAssured.given()
+                .log().all() //logar toda request
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.containsString(textoQuereyParam));
+
+
+    }
 }
