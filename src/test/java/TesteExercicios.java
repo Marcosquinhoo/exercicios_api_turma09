@@ -40,4 +40,23 @@ public class TesteExercicios {
 
     }
 
+    @Test
+    public void exercicio06_TesteValidaCpf() {
+
+        String cpf = "04207192026";
+        String url = "http://localhost:8080/exercicios/validarCpf";
+
+        RestAssured.given()
+                .log().all() //logar toda request
+                .queryParam("cpf", cpf)
+                .when()
+                .get(url)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(Matchers.equalTo("CPF Valido"));
+
+    }
+
 }
