@@ -1,39 +1,49 @@
 import io.restassured.RestAssured;
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
 import org.hamcrest.Matchers;
 import org.junit.Test;
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.containsString;
 
 public class TestePrimeiraApi {
+    String url = "http://localhost:8080/api";
+    RequestSpecification requestSpecification = new RequestSpecBuilder().setBaseUri(url).build();
+
     @Test
     public void exercicio01_TesteComSucessoPrimeiraApi() {
         //chamar url virou o https
-        String url = "http://localhost:8080/api/primeiraApi";
+        String path = "/primeiraApi";
 
-        RestAssured.given()
-                            .log().all() //logar toda request
+                 given()
+                .spec(requestSpecification)
+                .log().all()
                 .when()
-                        .get(url)
-                .then()
-                        .log().all()
-                        .assertThat()
-                        .statusCode(200)
-                        .body(Matchers.containsString("Retorno da api com sucesso"));
-
-    }
-    @Test
-    public void exercicio02_TesteQuaryParamPrimeiraApi() {
-        String url = "http://localhost:8080/api/primeiraApiV1";
-        String textoQuereyParam = "QA Academy";
-
-        RestAssured.given()
-                .queryParam("palavra", textoQuereyParam)
-                .log().all() //logar toda request
-                .when()
-                .get(url)
+                .get(path)
                 .then()
                 .log().all()
                 .assertThat()
                 .statusCode(200)
-                .body(Matchers.containsString(textoQuereyParam));
+                .body(containsString("Retorno da api com sucesso"));
+
+    }
+
+    @Test
+    public void exercicio02_TesteQuaryParamPrimeiraApi() {
+        String path = "/primeiraApiV1";
+        String textoQuereyParam = "QA Academy";
+
+                 given()
+                .spec(requestSpecification)
+                .queryParam("palavra", textoQuereyParam)
+                .log().all() //logar toda request
+                .when()
+                .get(path)
+                .then()
+                .log().all()
+                .assertThat()
+                .statusCode(200)
+                .body(containsString(textoQuereyParam));
 
 
     }
@@ -41,17 +51,18 @@ public class TestePrimeiraApi {
     public void exercicio03_TestePathParamPrimeiraApi() {
 
         String textoQuereyParam = "QA Academy";
-        String url = "http://localhost:8080/api/primeiraApiV2/"+textoQuereyParam;
+        String path = "primeiraApiV2/"+textoQuereyParam;
 
-        RestAssured.given()
+                 given()
+                .spec(requestSpecification)
                 .log().all() //logar toda request
                 .when()
-                .get(url)
+                .get(path)
                 .then()
                 .log().all()
                 .assertThat()
                 .statusCode(200)
-                .body(Matchers.containsString(textoQuereyParam));
+                .body(containsString(textoQuereyParam));
 
 
     }
